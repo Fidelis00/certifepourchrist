@@ -55,28 +55,53 @@
     color: var(--ink);
     font-size: 15px;
   }
-  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bar-bg); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
   button, input, select, textarea { font: inherit; color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  /* ---------- Barre du haut ---------- */
-  .topbar {
-    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 11;
-    background: var(--bar-bg); color: #fff;
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    padding-block: 8px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  /* ---------- Menu latéral ---------- */
+  .app { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto; z-index: 30;
+    background: var(--bar-bg); color: var(--bar-fg);
+    display: flex; flex-direction: column; gap: 18px;
+    padding-top: calc(18px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: 14px;
   }
-  .topbar .app-name { font-weight: 700; margin-right: 12px; }
-  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .marque { display: flex; align-items: center; gap: 10px; padding: 0 6px; }
+  .marque img { width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 8px; padding: 3px; }
+  .marque b { display: block; color: #fff; font-size: 15px; letter-spacing: .4px; }
+  .marque span { font-size: 12px; }
+  .tabs { display: flex; flex-direction: column; gap: 2px; }
+  .tabs .groupe { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; padding: 12px 10px 4px; }
   .tabs button {
-    background: transparent; border: 0; color: var(--bar-fg);
-    padding: 8px 12px; border-radius: 6px; cursor: pointer;
+    background: transparent; border: 0; color: var(--bar-fg); text-align: left;
+    padding: 9px 10px; border-radius: 7px; cursor: pointer; width: 100%;
   }
-  .tabs button:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .tabs button:hover { background: rgba(255,255,255,.1); color: #fff; }
   .tabs button.active { background: var(--paper); color: var(--ink); font-weight: 600; }
-  .save-state { margin-left: auto; font-size: 13px; color: var(--bar-fg); }
+  .save-state { margin-top: auto; font-size: 12.5px; color: var(--bar-fg); padding: 0 6px; line-height: 1.4; }
+  .entete-mobile { display: none; }
+  .voile { display: none; }
+
+  @media (max-width: 860px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .sidebar {
+      position: fixed; left: 0; top: 0; bottom: 0; height: auto; width: min(280px, 85vw);
+      transform: translateX(-102%); transition: transform .2s ease; box-shadow: 4px 0 24px var(--shadow);
+    }
+    .app.menu-ouvert .sidebar { transform: none; }
+    .app.menu-ouvert .voile { display: block; position: fixed; inset: 0; z-index: 29; background: rgba(0,0,0,.4); }
+    .entete-mobile {
+      display: flex; align-items: center; gap: 10px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+      background: var(--bar-bg); color: #fff; padding-block: 8px;
+      padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px));
+    }
+    .entete-mobile button { background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 7px; padding: 5px 11px; cursor: pointer; font-size: 17px; line-height: 1; }
+    .entete-mobile span { font-weight: 600; }
+    body::before { background: var(--bar-bg); }
+  }
 
   .banniere {
     background: var(--warn-bg); border-bottom: 1px solid var(--warn-line); color: var(--ink);
@@ -270,7 +295,6 @@
     .sheet-head { grid-template-columns: 1fr; text-align: center; }
     .school { justify-content: center; }
     .year { text-align: center; }
-    .save-state { margin-left: 0; width: 100%; }
     .livrets { align-items: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
@@ -282,8 +306,9 @@
     :root { --paper: #fff; --ink: #000; --head-bg: #fafaf7; --line-strong: #000; --note-ink: #1d3f8f; }
     body { background: #fff; color: #000; font-size: 12px; }
     body::before { display: none; }
-    .topbar, .banniere, .no-print, .toolbar, .comp-tabs, .modal, .toast { display: none !important; }
+    .sidebar, .entete-mobile, .voile, .banniere, .no-print, .toolbar, .comp-tabs, .modal, .toast { display: none !important; }
     .print-only { display: block; }
+    .app { display: block; }
     main { padding: 0; max-width: none; }
     .view:not(.active) { display: none !important; }
     .sheet, .card { border: 0; padding: 0; }
@@ -304,18 +329,27 @@
 </head>
 <body>
 
-<div class="topbar no-print">
-  <span class="app-name">📘 Bulletins</span>
+<div class="app" id="app">
+<aside class="sidebar no-print" id="menu" aria-label="Menu">
+  <div class="marque"><img id="menuLogo" alt=""><div><b id="menuEcole"></b><span id="menuClasse"></span></div></div>
   <nav class="tabs" id="tabs">
+    <div class="groupe">Notes</div>
     <button data-view="accueil" class="active">Tableau de classement</button>
     <button data-view="bulletins">Bulletins</button>
     <button data-view="vie">Conduite & décisions</button>
     <button data-view="stats">Statistiques</button>
+    <div class="groupe">Classe</div>
     <button data-view="eleves">Élèves</button>
     <button data-view="parametres">Paramètres</button>
     <button data-view="sauvegarde">Sauvegarde</button>
   </nav>
-  <span class="save-state" id="saveState"></span>
+  <div class="save-state" id="saveState"></div>
+</aside>
+<div class="voile no-print" id="voile"></div>
+<div class="contenu">
+<div class="entete-mobile no-print">
+  <button id="btnMenu" aria-label="Ouvrir le menu" aria-controls="menu" aria-expanded="false">☰</button>
+  <span id="titreMobile">Tableau de classement</span>
 </div>
 <div class="banniere no-print" id="banniere" hidden></div>
 
@@ -468,6 +502,8 @@
     </div>
   </section>
 </main>
+</div>
+</div>
 
 <div class="modal" id="modal" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalMsg">
@@ -534,47 +570,9 @@ function donneesVides() {
   };
 }
 
-// Version « fichier sur l'ordinateur » : la classe de 3ème année A et les notes de la 1re composition.
-function donneesInitiales() {
-  const d = donneesVides();
-  d.enseignant = 'M. BR…';
-  const mats = d.matieres;
-  const _ = null;
-  const lignes = [
-    ['Katiné Emile', 'BERTHE',        [5, 4.5, 6, 2, 2, 4, 5, 5.5, 7, 6, 6.5, 6, 2, 5, 6, _, 5.5]],
-    ['Hawa', 'COULIBALY',             [6.5, 9, 4, 8, 7, 8, 9, 6.5, 7, 9.5, 8, 9, 8, 7, 7, _, 8.5]],
-    ['Yoromé Noura', 'DIAKITE',       [8, 6, 8, 10, 8.5, 9, 6.5, 7, 8, 8, 10, 10, 10, 6, 7, _, 10]],
-    ['Boubacar', 'DIARRA',            [7, 8, 7, 8, 9.5, 8, 8, 7.5, 8, 7.5, 6.25, 9.5, 5, 5, 7, _, 10]],
-    ['Adjo Sika', 'DOGBE',            [9, 10, 7, 10, 9.5, 10, 10, 7.5, 8, 9.5, 10, 10, 9, 6, 8, _, 9]],
-    ['Aminata', 'FALL',               [4, 6, 6.5, 8, 3, 2, 4, 6.5, 8, 6, 2.5, 7, 5, 5, 7, _, 5.5]],
-    ['Tenin Kadidia', 'FOFANA',       [5, 6.5, 4, 8, 7.5, 6, 4, 6, 7, 6, 9, 2, 4, 5, 7, _, 5]],
-    ['Godson', 'GLIGBE',              [9.5, 10, 8, 9, 10, 9.5, 10, 7.5, 8, 10, 10, 10, 9.5, 8, 8, _, 10]],
-    ['Lalla Mariam', 'HAIDARA',       [5, 2, 6, 7, 8.5, 8, 9, 7, 7, 6, 7.5, 5, 3.5, 5, 7, _, 6.5]],
-    ['Kadiatou Sadio', 'KEITA',       [8.5, 10, 7, 9, 9.5, 10, 7, 6, 8, 9, 9, 10, 10, 5, 7, _, 10]],
-    ['Baba Ckeick Oumar', 'KHAN',     [1, 0.5, 6, 5.5, 6, 4, 4, 6, 7, 0, 6.5, 2.5, 4, 5, 6, _, 5]],
-    ['Awa', 'KONE',                   [4, 9, 7, 4, 5, 4, 5, 6.5, 7, 8, 7, 5, 2, 6, 7, _, 5]],
-    ['Ibrahim Boubacar', 'MAIGA',     [9, 10, 8, 10, 10, 9, 10, 7.5, 8, 9.5, 9.5, 10, 10, 6.5, 6, _, 9.5]],
-    ['Souleymane', 'SANGARE',         [9, 10, 7, 9.5, 10, 9, 7.5, 6.5, 7, 8.5, 10, 10, 8, 5.5, 7, _, 5]],
-    ['Fatoumata', 'SOUKOUNA',         [2, 0, 4, 8, 6.5, 3, 0, 5, 6, 9, 2, 3, 0, 5, 7, _, 5]],
-    ['Youssouf', 'TANDJA',            [2, 2, 3, 4, 2, 0, 4, 5, 3, 5.5, 1, 2, 6, 5, 4, _, 5]],
-    ['Sékou', 'TANDJA',               [0, 2, 4, 6, 3, 0, 9, 6.5, 5, 6, 2, 9, 3, 5, 4, _, 5]],
-    ['Oumou Elhadj', 'TOURE',         [9, 10, 8, 9.5, 9, 7, 8, 6, 8, 7.25, 9, 7.5, 7, 6, 8, _, 9]],
-    ['Mata', 'TOURE',                 [3, 10, 5, 9, 3, 1.5, 9, 6, 6, 7, 6.75, 5, 4, 6, 6, _, 7.5]],
-    ['Adama', 'TRAORE',               [8, 8, 6.5, 10, 10, 10, 9.5, 8, 7, 7.5, 5, 10, 9, 5, 7, _, 9]],
-    ['Fatoumata Zara', 'TRAORE',      [8, 8, 8, 9, 8, 8, 9, 6.5, 8, 9.5, 9.5, 8, 10, 5, 7, _, 9]],
-    ['Korotoumou', 'TRAORE',          [9.5, 10, 8, 10, 10, 10, 10, 8, 8, 10, 10, 10, 10, 7, 7, _, 10]],
-    ['Youssouf', 'TRAORE',            [0, 4.5, 3, 5, 0, 3, 4.25, 5, 6, 3, 1, 5, 3, 5.5, 6, _, 5.5]],
-  ];
-  const c1 = d.compositions[0].id;
-  d.notes[c1] = {};
-  for (const [prenom, nom, vals] of lignes) {
-    const e = { id: uid(), prenom, nom };
-    d.eleves.push(e);
-    d.notes[c1][e.id] = {};
-    vals.forEach((v, i) => { if (v !== null) d.notes[c1][e.id][mats[i].id] = v; });
-  }
-  return d;
-}
+// Version « fichier sur l'ordinateur » : classe vide au premier lancement
+// (aucune donnée d'élève n'est écrite dans ce fichier).
+function donneesInitiales() { return donneesVides(); }
 
 // Mise à jour des données enregistrées par une version précédente
 function migrer(d) {
@@ -904,8 +902,18 @@ document.getElementById('tabs').addEventListener('click', e => {
   if (b) afficherVue(b.dataset.view);
 });
 
+function menuOuvert(o) {
+  document.getElementById('app').classList.toggle('menu-ouvert', o);
+  document.getElementById('btnMenu').setAttribute('aria-expanded', o ? 'true' : 'false');
+}
+document.getElementById('btnMenu').addEventListener('click', () => menuOuvert(!document.getElementById('app').classList.contains('menu-ouvert')));
+document.getElementById('voile').addEventListener('click', () => menuOuvert(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menuOuvert(false); });
+
 function afficherVue(v) {
-  UI.vue = v; sauverUI();
+  UI.vue = v; sauverUI(); menuOuvert(false);
+  const bt = document.querySelector(`#tabs button[data-view="${v}"]`);
+  if (bt) document.getElementById('titreMobile').textContent = bt.textContent;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + v));
   rendre();
@@ -955,6 +963,9 @@ function blocEcole() {
 }
 
 function rendreEntete() {
+  document.getElementById('menuLogo').src = D.logo || LOGO_DEFAUT;
+  document.getElementById('menuEcole').textContent = D.ecole;
+  document.getElementById('menuClasse').textContent = [D.classe, D.annee].filter(Boolean).join(' · ');
   document.getElementById('schoolBlock').innerHTML = blocEcole();
   document.getElementById('sheetTitle').textContent = 'TABLEAU DE CLASSEMENT DE LA ' + D.classe;
   document.getElementById('sheetYear').innerHTML = 'Année Scolaire :<br>' + esc(D.annee);
