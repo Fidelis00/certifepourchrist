@@ -15,6 +15,7 @@
     --accent: #2f5d50;
     --accent-soft: #e4efe9;
     --danger: #b42318;
+    --ok: #1f7a4a;
     --warn-bg: #fff6e0;
     --input-bg: #fbfbf8;
   }
@@ -72,6 +73,14 @@
   }
   .grid-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 
+  .comp-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .comp-tabs button {
+    border: 1px solid var(--accent); background: #fff; color: var(--accent);
+    border-radius: 999px; padding: 4px 14px; cursor: pointer;
+  }
+  .comp-tabs button.active { background: var(--accent); color: #fff; }
+  .comp-tabs.left { justify-content: flex-start; margin: 0 0 12px; }
+
   /* ---------- Tableau de classement (page d'accueil) ---------- */
   .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
   .sheet-head { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; }
@@ -85,12 +94,6 @@
   .period-line input {
     border: 0; border-bottom: 1px dotted var(--ink); background: transparent; padding: 2px 4px; width: 150px;
   }
-  .comp-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
-  .comp-tabs button {
-    border: 1px solid var(--accent); background: #fff; color: var(--accent);
-    border-radius: 999px; padding: 4px 14px; cursor: pointer;
-  }
-  .comp-tabs button.active { background: var(--accent); color: #fff; }
 
   .table-wrap { overflow-x: auto; }
   table.classement { border-collapse: collapse; width: 100%; font-size: 14px; }
@@ -111,10 +114,11 @@
   table.classement td input:focus { outline: 2px solid var(--accent); background: var(--accent-soft); }
   table.classement td input.bad { background: #fde2e1; color: var(--danger); }
   table.classement td.calc { padding: 3px 6px; font-weight: 600; white-space: nowrap; background: #fafaf7; }
+  table.classement td.val { padding: 4px 8px; }
   table.classement tbody tr:hover td { background: #f4f8f6; }
   .sheet-foot { display: flex; justify-content: flex-end; margin-top: 18px; font-weight: 700; font-style: italic; font-family: Georgia, serif; font-size: 17px; }
 
-  /* ---------- Listes (élèves, matières) ---------- */
+  /* ---------- Listes ---------- */
   table.list { border-collapse: collapse; width: 100%; }
   table.list th, table.list td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
   table.list th { font-size: 13px; color: var(--muted); font-weight: 600; }
@@ -122,69 +126,118 @@
   table.list td input:hover { border-color: var(--line); }
   table.list td input:focus { border-color: var(--accent); background: #fff; outline: none; }
   table.list td.actions { white-space: nowrap; width: 1%; }
+  table.list td input.short { width: 80px; }
   .add-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: end; }
 
   .notice { background: var(--warn-bg); border: 1px solid #f0d58a; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
 
-  /* ---------- Bulletin ---------- */
-  .bulletins { display: flex; flex-direction: column; align-items: center; gap: 24px; }
-  .bulletin {
-    background: #fff; color: #000; width: 190mm; min-height: 270mm; padding: 12mm 12mm 10mm;
-    border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0,0,0,.08);
-    font-family: Georgia, "Times New Roman", serif; font-size: 13.5px; display: flex; flex-direction: column;
+  /* ---------- Statistiques ---------- */
+  table.stats { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.stats th, table.stats td { border: 1px solid var(--line-strong); padding: 6px 10px; text-align: center; }
+  table.stats thead th { background: #fafaf7; }
+  table.stats tbody th { text-align: left; background: #fafaf7; font-weight: 600; }
+  .pct-ok { color: var(--ok); font-weight: 700; }
+  .pct-ko { color: var(--danger); font-weight: 700; }
+  .bar { height: 10px; background: #f3d3d1; border-radius: 5px; overflow: hidden; margin-top: 4px; }
+  .bar span { display: block; height: 100%; background: var(--ok); }
+
+  /* ---------- Bulletin (livret ouvert, A4 paysage) ---------- */
+  .livrets { display: flex; flex-direction: column; align-items: center; gap: 24px; overflow-x: auto; }
+  .livret {
+    position: relative; background: #fff; color: #000;
+    width: 281mm; height: 194mm; flex: none;
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 14mm;
+    padding: 6mm 7mm; border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    font-family: "Times New Roman", Georgia, serif; font-size: 12px; overflow: hidden;
   }
-  .b-head { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
-  .b-head .school img { height: 52px; }
-  .b-head .right { text-align: right; font-size: 13px; }
-  .b-title { text-align: center; margin: 14px 0 10px; }
-  .b-title h1 { font-size: 21px; margin: 0; letter-spacing: 1px; }
-  .b-title div { font-size: 14px; margin-top: 3px; }
-  .b-ident { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; border: 1px solid #000; padding: 8px 10px; margin-bottom: 10px; }
-  .b-ident b { font-weight: 700; }
-  table.b-notes { width: 100%; border-collapse: collapse; }
-  table.b-notes th, table.b-notes td { border: 1px solid #000; padding: 3px 8px; }
-  table.b-notes th { background: #eee; font-size: 13px; }
-  table.b-notes td.n { text-align: center; width: 70px; }
-  table.b-notes tr.tot td { font-weight: 700; background: #f3f3f3; }
-  .b-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 10px; border: 1px solid #000; }
-  .b-summary div { padding: 6px 8px; border-right: 1px solid #000; text-align: center; }
-  .b-summary div:last-child { border-right: 0; }
-  .b-summary b { display: block; font-size: 16px; }
-  table.b-recap { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-  table.b-recap th, table.b-recap td { border: 1px solid #000; padding: 3px 6px; text-align: center; }
-  table.b-recap th { background: #eee; }
-  .b-appr { border: 1px solid #000; margin-top: 10px; padding: 8px 10px; min-height: 60px; }
-  .b-sign { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: auto; padding-top: 18px; text-align: center; font-size: 13px; }
-  .b-sign div { min-height: 70px; }
+  .livret::after { /* pli central */
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed #ddd;
+  }
+  .watermark {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: .09; pointer-events: none; z-index: 0;
+  }
+  .watermark img { width: 150mm; }
+  .watermark div { font-size: 26mm; font-weight: 800; letter-spacing: 4mm; line-height: 1; margin-top: -6mm; font-family: Georgia, serif; white-space: nowrap; }
+  .livret > .pg { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 0; height: 100%; }
+
+  .pn { font-size: 17px; margin-bottom: 2mm; white-space: nowrap; overflow: hidden; }
+  .pn b { font-size: 16px; border-bottom: 1px dotted #000; padding: 0 4px; }
+  table.bt { width: 100%; border-collapse: collapse; flex: 1; }
+  table.bt th, table.bt td { border: 1px solid #000; padding: 0 4px; }
+  table.bt thead th { font-size: 10.5px; font-family: Arial, sans-serif; font-weight: 700; height: 6mm; }
+  table.bt tbody th { text-align: left; font-size: 11px; font-weight: 700; width: 27mm; line-height: 1.05; }
+  table.bt td { text-align: center; font-size: 13px; }
+  table.bt tr.first-sum > * { border-top: 2.5px solid #000; }
+  table.bt tr.sum th { font-size: 10.5px; }
+  table.bt tr.sum > * { height: 9mm; }
+  td.diag {
+    position: relative; padding: 0 !important;
+    background: linear-gradient(to top right, transparent calc(50% - .6px), #000 50%, transparent calc(50% + .6px));
+  }
+  td.diag .a { position: absolute; left: 3px; top: 1px; font-weight: 700; font-size: 12.5px; }
+  td.diag .b { position: absolute; right: 3px; bottom: 1px; font-size: 11.5px; }
+
+  .droite { flex: 1; display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); grid-template-rows: auto 1fr auto; gap: 4mm 0; }
+  .g-wrap { grid-row: 1 / span 2; padding-right: 3mm; }
+  .g-title { font-weight: 700; font-size: 13.5px; margin-bottom: 1mm; white-space: nowrap; }
+  table.graph { border-collapse: collapse; width: 100%; border: 2px solid #000; table-layout: fixed; }
+  table.graph th, table.graph td { border: 1px solid #000; }
+  table.graph thead th { font-size: 9px; font-family: Arial, sans-serif; font-weight: 600; padding: 2px 1px; line-height: 1.1; }
+  table.graph thead th:first-child { font-size: 11.5px; font-family: "Times New Roman", serif; width: 17mm; }
+  table.graph tbody th { font-weight: 400; height: 10.4mm; font-size: 11.5px; }
+  table.graph td { position: relative; text-align: center; font-size: 9.5px; font-weight: 700; }
+  table.graph td .v { position: absolute; z-index: 2; left: 50%; transform: translate(-50%, -100%); background: #fff; padding: 0 2px; border-radius: 2px; font-size: 10px; }
+
+  .annuel { padding-left: 3mm; font-size: 12.5px; line-height: 1.5; }
+  .annuel .t { font-weight: 700; }
+  .annuel .l { border-bottom: 1px dotted #000; min-height: 5.5mm; margin-bottom: 1.5mm; font-weight: 700; font-size: 13.5px; padding-left: 2px; }
+  .annuel .inl { display: flex; gap: 4px; }
+  .annuel .inl .l { flex: 1; }
+
+  .cond { align-self: end; }
+  table.cond-t { border-collapse: collapse; width: 100%; border: 2px solid #000; table-layout: fixed; }
+  table.cond-t th, table.cond-t td { border: 1px solid #000; text-align: center; height: 8.5mm; font-size: 11.5px; }
+  table.cond-t thead th { font-size: 8.5px; font-family: Arial, sans-serif; height: 7mm; font-weight: 600; line-height: 1.1; }
+  table.cond-t thead th:first-child { border-top: 0; border-left: 0; }
+  table.cond-t tbody th { text-align: left; font-weight: 400; padding-left: 3px; }
+  table.cond-t thead th:first-child { width: 17mm; }
+
+  table.sign { grid-column: 1 / span 2; border-collapse: collapse; width: 100%; border: 2px solid #000; align-self: end; }
+  table.sign th, table.sign td { border: 1px solid #000; font-family: Calibri, Arial, sans-serif; }
+  table.sign thead th { font-weight: 500; font-size: 14px; height: 7mm; }
+  table.sign tbody th { text-align: left; font-weight: 500; font-size: 15px; height: 11.5mm; padding-left: 8px; width: 30%; }
+  table.sign tbody th sup { font-size: 9px; }
 
   @media (max-width: 700px) {
     .sheet-head { grid-template-columns: 1fr; text-align: center; }
     .school { justify-content: center; }
     .year { text-align: center; }
-    .bulletin { width: 100%; min-height: 0; padding: 14px; }
     .save-state { margin-left: 0; width: 100%; }
+    .livrets { align-items: flex-start; }
   }
 
   /* ---------- Impression ---------- */
-  @page { size: A4 portrait; margin: 8mm; }
-  @page paysage { size: A4 landscape; margin: 7mm; }
+  @page { size: A4 landscape; margin: 7mm; }
+  .print-only { display: none; }
   @media print {
     body { background: #fff; font-size: 12px; }
     .topbar, .no-print, .toolbar, .comp-tabs { display: none !important; }
+    .print-only { display: block; }
     main { padding: 0; max-width: none; }
     .view:not(.active) { display: none !important; }
-    .sheet { border: 0; padding: 0; page: paysage; }
+    .sheet, .card { border: 0; padding: 0; }
     table.classement { font-size: 11.5px; }
-    table.classement td input { width: 30px; font-size: 12px; padding: 2px 0; }
+    table.classement td input { width: 28px; font-size: 12px; padding: 2px 0; }
     table.classement th.vert { height: 80px; min-width: 0; }
-    .table-wrap { overflow: visible; }
+    .table-wrap, .livrets { overflow: visible; }
     .period-line input { border-bottom: 0; }
-    .bulletins { gap: 0; display: block; }
-    .bulletin { border: 0; box-shadow: none; width: auto; min-height: 279mm; padding: 4mm 6mm; break-after: page; }
-    .bulletin:last-child { break-after: auto; }
+    .livrets { gap: 0; display: block; }
+    .livret { border: 0; box-shadow: none; break-after: page; margin: 0 auto; }
+    .livret:last-child { break-after: auto; }
+    .livret::after { display: none; }
+    .livret, .livret * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
-  .print-only-com { display: none; }
-  @media print { .print-only-com { display: block; margin-top: 4px; } }
   .view { display: none; }
   .view.active { display: block; }
 </style>
@@ -196,6 +249,8 @@
   <nav class="tabs" id="tabs">
     <button data-view="accueil" class="active">Tableau de classement</button>
     <button data-view="bulletins">Bulletins</button>
+    <button data-view="vie">Conduite & décisions</button>
+    <button data-view="stats">Statistiques</button>
     <button data-view="eleves">Élèves</button>
     <button data-view="parametres">Paramètres</button>
     <button data-view="sauvegarde">Sauvegarde</button>
@@ -219,8 +274,10 @@
       <div class="comp-tabs" id="compTabs"></div>
       <div class="period-line">
         <span id="compLabel" style="font-weight:700"></span>
-        <span>Période <input id="inPeriode" placeholder="…………"></span>
-        <span>Mois de <input id="inMois" placeholder="…………"></span>
+        <span id="periodeFields">
+          <span>Période <input id="inPeriode" placeholder="…………"></span>
+          <span style="margin-left:18px">Mois de <input id="inMois" placeholder="…………"></span>
+        </span>
       </div>
       <div class="table-wrap"><table class="classement" id="tblClassement"></table></div>
       <div class="sheet-foot" id="sheetFoot"></div>
@@ -230,18 +287,42 @@
   <!-- ===================== BULLETINS ===================== -->
   <section class="view" id="view-bulletins">
     <div class="card no-print">
-      <h2>Générer les bulletins</h2>
+      <h2>Bulletins des élèves</h2>
       <div class="grid-fields">
-        <div class="field"><label for="bComp">Composition</label><select id="bComp"></select></div>
         <div class="field"><label for="bEleve">Élève</label><select id="bEleve"></select></div>
       </div>
       <div class="toolbar" style="margin-top:12px;margin-bottom:0">
         <button class="btn" onclick="window.print()">🖨️ Imprimer / Enregistrer en PDF</button>
-        <span class="hint">Pour un PDF : dans la fenêtre d'impression, choisissez « Enregistrer au format PDF ».</span>
+        <span class="hint">Format A4 paysage, un élève par page. Pour un PDF : choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.</span>
       </div>
-      <p class="notice" style="margin-bottom:0">Modèle de bulletin provisoire : il sera remplacé par votre modèle dès que vous me l'aurez envoyé.</p>
+      <p class="hint" style="margin-bottom:0">Le bulletin se remplit au fur et à mesure des compositions. Conduite, retards, absences, classes redoublées et décision du conseil se saisissent dans l'onglet « Conduite & décisions ».</p>
     </div>
-    <div class="bulletins" id="bulletins"></div>
+    <div class="livrets" id="livrets"></div>
+  </section>
+
+  <!-- ===================== VIE SCOLAIRE ===================== -->
+  <section class="view" id="view-vie">
+    <div class="card">
+      <h2>Conduite, retards, absences et décisions</h2>
+      <div class="comp-tabs left" id="vieTabs"></div>
+      <div class="toolbar" id="vieTools"></div>
+      <div class="table-wrap"><table class="list" id="tblVie"></table></div>
+      <datalist id="dlConduite"><option>Très bonne</option><option>Bonne</option><option>Assez bonne</option><option>Passable</option><option>Mauvaise</option></datalist>
+      <datalist id="dlDecision"><option>Admis(e) en classe supérieure</option><option>Redouble</option><option>Passe sous réserve</option></datalist>
+    </div>
+  </section>
+
+  <!-- ===================== STATISTIQUES ===================== -->
+  <section class="view" id="view-stats">
+    <div class="card">
+      <div class="print-only" style="font-weight:700;font-size:16px;margin-bottom:8px" id="statsTitle"></div>
+      <h2>Taux de réussite et d'échec</h2>
+      <div class="toolbar">
+        <button class="btn" onclick="window.print()">🖨️ Imprimer</button>
+        <span class="hint" id="statsHint"></span>
+      </div>
+      <div class="table-wrap"><table class="stats" id="tblStats"></table></div>
+    </div>
   </section>
 
   <!-- ===================== ÉLÈVES ===================== -->
@@ -270,8 +351,8 @@
         <div class="field"><label for="pClasse">Classe</label><input id="pClasse" data-key="classe"></div>
         <div class="field"><label for="pAnnee">Année scolaire</label><input id="pAnnee" data-key="annee"></div>
         <div class="field"><label for="pProf">Enseignant(e)</label><input id="pProf" data-key="enseignant"></div>
-        <div class="field"><label for="pDirecteur">Directeur / Directrice</label><input id="pDirecteur" data-key="directeur"></div>
         <div class="field"><label for="pMax">Chaque matière est notée sur</label><input id="pMax" type="number" min="1" step="1" data-key="noteMax"></div>
+        <div class="field"><label for="pSeuil">Moyenne de réussite (sur 10)</label><input id="pSeuil" type="number" min="0" max="10" step="0.5" data-key="seuil"></div>
       </div>
       <h3>Logo de l'école</h3>
       <div class="toolbar">
@@ -283,6 +364,7 @@
 
     <div class="card">
       <h2>Compositions <span class="hint" id="nbComps"></span></h2>
+      <p class="hint">Chaque composition correspond à une colonne « Période » du bulletin.</p>
       <table class="list" id="tblComps"></table>
       <div class="add-row">
         <button class="btn" onclick="ajouterComposition()">+ Ajouter une composition</button>
@@ -291,19 +373,13 @@
 
     <div class="card">
       <h2>Matières <span class="hint" id="nbMat"></span></h2>
-      <p class="hint">« Abrégé » = nom affiché en tête de colonne du tableau ; « Nom complet » = nom affiché sur le bulletin.</p>
+      <p class="hint">L'ordre ci-dessous est celui du tableau de classement et du bulletin. « Abrégé » = en-tête de colonne du tableau ; « Nom sur le bulletin » = nom affiché sur le bulletin.</p>
       <table class="list" id="tblMatieres"></table>
       <div class="add-row">
         <div class="field"><label for="newMatAbr">Abrégé</label><input id="newMatAbr" placeholder="ex. Sciences"></div>
-        <div class="field"><label for="newMatNom">Nom complet</label><input id="newMatNom" placeholder="ex. Sciences d'observation"></div>
+        <div class="field"><label for="newMatNom">Nom sur le bulletin</label><input id="newMatNom" placeholder="ex. Sciences d'observation"></div>
         <button class="btn" onclick="ajouterMatiere()">+ Ajouter la matière</button>
       </div>
-    </div>
-
-    <div class="card">
-      <h2>Appréciations automatiques</h2>
-      <p class="hint">Appréciation proposée sur le bulletin selon la moyenne (sur 10). Vous pouvez aussi écrire une appréciation personnelle pour chaque élève dans l'onglet Bulletins.</p>
-      <table class="list" id="tblAppr"></table>
     </div>
   </section>
 
@@ -320,7 +396,7 @@
       <p class="hint" id="lastExport"></p>
 
       <h3>Préparer une nouvelle année scolaire</h3>
-      <p class="hint">Garde l'école, les matières et les compositions ; efface les élèves et toutes les notes. Une copie de secours de l'année en cours est téléchargée automatiquement avant.</p>
+      <p class="hint">Garde l'école, les matières et les compositions ; efface les élèves, les notes, la conduite et les décisions. Une copie de secours de l'année en cours est téléchargée automatiquement avant.</p>
       <div class="toolbar">
         <div class="field"><label for="nouvAnnee">Nouvelle année scolaire</label><input id="nouvAnnee" placeholder="ex. 2027-2028"></div>
         <div class="field"><label for="nouvClasse">Classe</label><input id="nouvClasse"></div>
@@ -335,33 +411,38 @@
    Données
    ===================================================================== */
 const STORAGE_KEY = 'bulletins-classe-v1';
+const VERSION = 2;
 const LOGO_DEFAUT = 'data:image/png;base64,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';
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 
+// Ordre et noms des matières du bulletin : [abrégé du tableau, nom du bulletin]
+const MATIERES_MODELE = [
+  ['E.C.M', 'ECM'],
+  ['Lect Comp', 'Lecture Comp-T'],
+  ['Lect express', 'Lecture Expressive'],
+  ['Expr. Écrite', 'Expression écrite'],
+  ['Dictée', 'Dictée'],
+  ['Question', 'Questions de Dictée'],
+  ['Ortho', 'Orthographe'],
+  ['Écriture', 'Écriture'],
+  ['Récitation', 'Récitation'],
+  ['Vocab', 'Vocabulaire'],
+  ['Gramm', 'Grammaire'],
+  ['Conjug', 'Conjugaison'],
+  ['Éco Fami', 'Économie Familiale'],
+  ['Dessin', 'Dessin'],
+  ['Chant', 'Chant'],
+  ['Maths', 'Mathématiques'],
+  ['Anglais', 'Anglais'],
+  ['Info', 'Informatique'],
+];
+
 function donneesInitiales() {
-  const mats = [
-    ['E.C.M', 'Éducation civique et morale'],
-    ['Lect Comp', 'Lecture compréhension'],
-    ['Lect express', 'Lecture expressive'],
-    ['Expr. Écrite', 'Expression écrite'],
-    ['Dictée', 'Dictée'],
-    ['Question', 'Questions'],
-    ['Ortho', 'Orthographe'],
-    ['Écriture', 'Écriture'],
-    ['Récitation', 'Récitation'],
-    ['Vocab', 'Vocabulaire'],
-    ['Gramm', 'Grammaire'],
-    ['Conjug', 'Conjugaison'],
-    ['Éco Fami', 'Économie familiale'],
-    ['Dessin', 'Dessin'],
-    ['Chant', 'Chant'],
-    ['Maths', 'Mathématiques'],
-    ['Anglais', 'Anglais'],
-  ].map(([abr, nom]) => ({ id: uid(), abr, nom }));
+  const mats = MATIERES_MODELE.map(([abr, nom]) => ({ id: uid(), abr, nom }));
 
   // Relevé de la feuille « Tableau de classement de la 3ème année A » (1re composition).
-  // null = case vide (Mathématiques non renseignées sur la feuille).
+  // null = case vide (Mathématiques non renseignées ; Informatique absente de la feuille).
   const _ = null;
   const lignes = [
     ['Katiné Emile', 'BERTHE',        [5, 4.5, 6, 2, 2, 4, 5, 5.5, 7, 6, 6.5, 6, 2, 5, 6, _, 5.5]],
@@ -403,34 +484,44 @@ function donneesInitiales() {
   notes[compositions[0].id] = notesC1;
 
   return {
-    version: 1,
+    version: VERSION,
     ecole: 'LA FONTAINE',
     sousTitre: 'École fondamentale',
     logo: null,
     classe: '3ème ANNÉE "A"',
     annee: '2026-2027',
     enseignant: 'M. BR…',
-    directeur: '',
     noteMax: 10,
+    seuil: 5,
     matieres: mats,
     compositions,
     eleves,
-    notes,
-    commentaires: {},   // commentaires[compId][eleveId] = texte
-    appreciations: [
-      { min: 9, texte: 'Excellent travail' },
-      { min: 8, texte: 'Très bien' },
-      { min: 7, texte: 'Bien' },
-      { min: 6, texte: 'Assez bien' },
-      { min: 5, texte: 'Passable' },
-      { min: 0, texte: 'Insuffisant, doit redoubler d\'efforts' },
-    ],
+    notes,                 // notes[compId][eleveId][matiereId] = nombre
+    vie: {},               // vie[compId][eleveId] = { conduite, retards, absences }
+    infos: {},             // infos[eleveId] = { redoublees, decision }
     dernierExport: null,
-    ui: { vue: 'accueil', comp: null, bComp: null, bEleve: 'tous' },
+    ui: { vue: 'accueil', comp: null, bEleve: 'tous', vieComp: null },
   };
 }
 
 function nomComposition(n) { return n === 1 ? '1ère composition' : n + 'ème composition'; }
+function nomPeriode(i) { return i === 0 ? '1ère Période' : (i + 1) + 'ème Période'; }
+function supOrdinal(i) { return `${i + 1}<sup>${i === 0 ? 'ère' : 'ème'}</sup>`; }
+
+// Mise à jour des données enregistrées par une version précédente de l'application
+function migrer(d) {
+  if (d && d.version === 1) {
+    const anciens = { 'Éducation civique et morale': 'ECM', 'Lecture compréhension': 'Lecture Comp-T', 'Lecture expressive': 'Lecture Expressive',
+      'Questions': 'Questions de Dictée', 'Économie familiale': 'Économie Familiale' };
+    d.matieres.forEach(m => { if (anciens[m.nom]) m.nom = anciens[m.nom]; });
+    if (!d.matieres.some(m => /informatique/i.test(m.nom))) d.matieres.push({ id: uid(), abr: 'Info', nom: 'Informatique' });
+    d.vie = d.vie || {}; d.infos = d.infos || {}; d.seuil = d.seuil ?? 5;
+    delete d.appreciations; delete d.commentaires; delete d.directeur;
+    d.ui = Object.assign({ vue: 'accueil', comp: null, bEleve: 'tous', vieComp: null }, d.ui || {});
+    d.version = 2;
+  }
+  return d;
+}
 
 let D = charger();
 
@@ -438,8 +529,8 @@ function charger() {
   try {
     const brut = localStorage.getItem(STORAGE_KEY);
     if (brut) {
-      const d = JSON.parse(brut);
-      if (d && d.version === 1) return d;
+      const d = migrer(JSON.parse(brut));
+      if (d && d.version === VERSION) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); return d; }
     }
   } catch (e) { console.error(e); }
   const d = donneesInitiales();
@@ -447,7 +538,6 @@ function charger() {
   return d;
 }
 
-let saveTimer = null;
 function sauver() {
   const el = document.getElementById('saveState');
   try {
@@ -465,8 +555,9 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 /* =====================================================================
    Calculs
    ===================================================================== */
+const arr2 = v => Math.round(v * 100) / 100;
 const fmt = v => (v === null || v === undefined || isNaN(v)) ? '' :
-  (Math.round(v * 100) / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+  arr2(v).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
 
 function parseNote(txt) {
   txt = String(txt).trim().replace(',', '.');
@@ -477,6 +568,7 @@ function parseNote(txt) {
 
 function notesDe(compId, eleveId) { return (D.notes[compId] || {})[eleveId] || {}; }
 
+// Résultat d'un élève à une composition : la moyenne est calculée sur les matières notées.
 function resultat(compId, eleveId) {
   const n = notesDe(compId, eleveId);
   let total = 0, nb = 0;
@@ -484,35 +576,37 @@ function resultat(compId, eleveId) {
     const v = n[m.id];
     if (typeof v === 'number') { total += v; nb++; }
   }
-  return { total, nb, max: nb * D.noteMax, moyenne: nb ? total / nb * (10 / D.noteMax) : null };
+  return { total, nb, max: nb * D.noteMax, moyenne: nb ? arr2(total / nb * (10 / D.noteMax)) : null };
 }
 
-// Classement d'une composition : { eleveId: {rang, exaequo} }
-function classement(compId) {
-  const res = D.eleves.map(e => ({ id: e.id, m: resultat(compId, e.id).moyenne }))
-    .filter(r => r.m !== null)
-    .sort((a, b) => b.m - a.m);
+// Rangs avec ex æquo à partir d'une liste [{id, m}] (m = moyenne arrondie au centième)
+function rangs(liste) {
+  const res = liste.filter(r => r.m !== null).sort((a, b) => b.m - a.m);
   const out = {};
-  res.forEach((r, i) => {
-    const rang = (i > 0 && Math.abs(r.m - res[i - 1].m) < 1e-9) ? out[res[i - 1].id].rang : i + 1;
-    out[r.id] = { rang };
-  });
+  res.forEach((r, i) => { out[r.id] = { rang: (i > 0 && r.m === res[i - 1].m) ? out[res[i - 1].id].rang : i + 1 }; });
   const compte = {};
   Object.values(out).forEach(o => compte[o.rang] = (compte[o.rang] || 0) + 1);
   Object.values(out).forEach(o => o.exaequo = compte[o.rang] > 1);
-  return { rangs: out, effectifClasse: res.length, moyennes: res.map(r => r.m) };
+  return { rangs: out, effectif: res.length, classes: res };
+}
+
+function classement(compId) {
+  return rangs(D.eleves.map(e => ({ id: e.id, m: resultat(compId, e.id).moyenne })));
+}
+
+// Moyenne annuelle = moyenne des moyennes des compositions déjà passées
+function moyenneAnnuelle(eleveId) {
+  const ms = D.compositions.map(c => resultat(c.id, eleveId).moyenne).filter(m => m !== null);
+  return ms.length ? arr2(ms.reduce((a, b) => a + b, 0) / ms.length) : null;
+}
+function classementAnnuel() {
+  return rangs(D.eleves.map(e => ({ id: e.id, m: moyenneAnnuelle(e.id) })));
 }
 
 const rangTxt = r => r ? (r.rang === 1 ? '1er' : r.rang + 'e') + (r.exaequo ? ' ex' : '') : '';
 
-function appreciation(moy) {
-  if (moy === null) return '';
-  const list = [...D.appreciations].sort((a, b) => b.min - a.min);
-  const a = list.find(x => moy >= x.min);
-  return a ? a.texte : '';
-}
-
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nomEleve = e => `${e.prenom} ${e.nom}`.trim();
 
 /* =====================================================================
    Navigation
@@ -530,17 +624,13 @@ function afficherVue(v) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(D)); } catch (e) {}
 }
 
-function compCourante() {
-  let c = D.compositions.find(c => c.id === D.ui.comp);
-  if (!c) { c = D.compositions[0]; D.ui.comp = c && c.id; }
-  return c;
-}
-
 function rendre() {
   rendreEntete();
   const v = D.ui.vue;
   if (v === 'accueil') rendreClassement();
   if (v === 'bulletins') rendreBulletins();
+  if (v === 'vie') rendreVie();
+  if (v === 'stats') rendreStats();
   if (v === 'eleves') rendreEleves();
   if (v === 'parametres') rendreParametres();
   if (v === 'sauvegarde') rendreSauvegarde();
@@ -559,25 +649,45 @@ function rendreEntete() {
 }
 
 /* =====================================================================
-   Tableau de classement
+   Tableau de classement (une composition, ou le récapitulatif annuel)
    ===================================================================== */
 function rendreClassement() {
-  const comp = compCourante();
+  if (D.ui.comp !== 'annuel' && !D.compositions.find(c => c.id === D.ui.comp)) D.ui.comp = D.compositions[0] ? D.compositions[0].id : 'annuel';
+  const annuel = D.ui.comp === 'annuel';
+  const comp = annuel ? null : D.compositions.find(c => c.id === D.ui.comp);
+
   const tabs = document.getElementById('compTabs');
   tabs.innerHTML = D.compositions.map(c =>
-    `<button data-id="${c.id}" class="${c.id === comp.id ? 'active' : ''}">${esc(c.nom)}</button>`).join('');
+    `<button data-id="${c.id}" class="${c.id === D.ui.comp ? 'active' : ''}">${esc(c.nom)}</button>`).join('') +
+    `<button data-id="annuel" class="${annuel ? 'active' : ''}">Récapitulatif annuel</button>`;
   tabs.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     D.ui.comp = b.dataset.id; sauver(); rendreClassement();
   };
-  document.getElementById('compLabel').textContent = comp ? comp.nom : '';
+  document.getElementById('compLabel').textContent = annuel ? 'Moyennes annuelles et rang annuel' : comp.nom;
+  document.getElementById('periodeFields').style.display = annuel ? 'none' : '';
+  const tbl = document.getElementById('tblClassement');
+
+  if (annuel) {
+    const ca = classementAnnuel();
+    const cls = D.compositions.map(c => classement(c.id));
+    let h = `<thead><tr><th>N°</th><th>PRÉNOMS</th><th>NOM</th>` +
+      D.compositions.map(c => `<th>${esc(c.nom)}<br><span class="hint">Moy. — Rang</span></th>`).join('') +
+      `<th>Moyenne annuelle</th><th>Rang annuel</th></tr></thead><tbody>`;
+    D.eleves.forEach((e, i) => {
+      h += `<tr><td class="num">${i + 1}</td><td class="pre">${esc(e.prenom)}</td><td class="nom">${esc(e.nom)}</td>` +
+        D.compositions.map((c, j) => { const m = resultat(c.id, e.id).moyenne; return `<td class="val">${m === null ? '' : fmt(m) + ' — ' + rangTxt(cls[j].rangs[e.id])}</td>`; }).join('') +
+        `<td class="calc">${fmt(moyenneAnnuelle(e.id))}</td><td class="calc">${rangTxt(ca.rangs[e.id])}</td></tr>`;
+    });
+    tbl.innerHTML = h + '</tbody>';
+    return;
+  }
+
   const inP = document.getElementById('inPeriode'), inM = document.getElementById('inMois');
-  inP.value = comp ? comp.periode : ''; inM.value = comp ? comp.mois : '';
+  inP.value = comp.periode; inM.value = comp.mois;
   inP.oninput = () => { comp.periode = inP.value; sauver(); };
   inM.oninput = () => { comp.mois = inM.value; sauver(); };
 
-  const tbl = document.getElementById('tblClassement');
-  if (!comp) { tbl.innerHTML = '<tr><td>Ajoutez une composition dans Paramètres.</td></tr>'; return; }
   const cl = classement(comp.id);
   let h = `<thead><tr><th>N°</th><th>PRÉNOMS</th><th>NOM</th>` +
     D.matieres.map(m => `<th class="vert" title="${esc(m.nom)}"><span>${esc(m.abr)}</span></th>`).join('') +
@@ -586,37 +696,36 @@ function rendreClassement() {
     const n = notesDe(comp.id, e.id);
     const r = resultat(comp.id, e.id);
     h += `<tr data-e="${e.id}"><td class="num">${i + 1}</td><td class="pre">${esc(e.prenom)}</td><td class="nom">${esc(e.nom)}</td>` +
-      D.matieres.map((m, j) => `<td><input inputmode="decimal" data-m="${m.id}" data-row="${i}" data-col="${j}" value="${fmt(n[m.id])}" aria-label="${esc(e.prenom + ' ' + e.nom + ' – ' + m.nom)}"></td>`).join('') +
+      D.matieres.map((m, j) => `<td><input inputmode="decimal" data-m="${m.id}" data-row="${i}" data-col="${j}" value="${fmt(n[m.id])}" aria-label="${esc(nomEleve(e) + ' – ' + m.nom)}"></td>`).join('') +
       `<td class="calc" data-k="tot">${r.nb ? fmt(r.total) : ''}</td><td class="calc" data-k="moy">${fmt(r.moyenne)}</td><td class="calc" data-k="rang">${rangTxt(cl.rangs[e.id])}</td></tr>`;
   });
   if (!D.eleves.length) h += `<tr><td colspan="${D.matieres.length + 6}" style="padding:14px">Aucun élève. Ajoutez-les dans l'onglet « Élèves ».</td></tr>`;
-  h += '</tbody>';
-  tbl.innerHTML = h;
+  tbl.innerHTML = h + '</tbody>';
 }
 
 const tblC = document.getElementById('tblClassement');
 tblC.addEventListener('input', e => {
   const inp = e.target; if (inp.tagName !== 'INPUT') return;
-  const comp = compCourante();
+  const compId = D.ui.comp;
   const eid = inp.closest('tr').dataset.e, mid = inp.dataset.m;
   const v = parseNote(inp.value);
   const bad = v !== null && (isNaN(v) || v < 0 || v > D.noteMax);
   inp.classList.toggle('bad', bad);
   if (bad) return;
-  D.notes[comp.id] = D.notes[comp.id] || {};
-  D.notes[comp.id][eid] = D.notes[comp.id][eid] || {};
-  if (v === null) delete D.notes[comp.id][eid][mid]; else D.notes[comp.id][eid][mid] = v;
+  D.notes[compId] = D.notes[compId] || {};
+  D.notes[compId][eid] = D.notes[compId][eid] || {};
+  if (v === null) delete D.notes[compId][eid][mid]; else D.notes[compId][eid][mid] = v;
   sauver();
-  majCalculs(comp.id);
+  majCalculs(compId);
 });
 tblC.addEventListener('keydown', e => {
   if (e.target.tagName !== 'INPUT') return;
   const r = +e.target.dataset.row, c = +e.target.dataset.col;
-  let nr = r, nc = c;
+  let nr;
   if (e.key === 'Enter' || e.key === 'ArrowDown') nr = r + (e.shiftKey ? -1 : 1);
   else if (e.key === 'ArrowUp') nr = r - 1;
   else return;
-  const next = tblC.querySelector(`input[data-row="${nr}"][data-col="${nc}"]`);
+  const next = tblC.querySelector(`input[data-row="${nr}"][data-col="${c}"]`);
   if (next) { e.preventDefault(); next.focus(); next.select(); }
 });
 tblC.addEventListener('focusin', e => { if (e.target.tagName === 'INPUT') e.target.select(); });
@@ -632,93 +741,188 @@ function majCalculs(compId) {
 }
 
 /* =====================================================================
-   Bulletins
+   Bulletins (modèle livret : notes à gauche, synthèse à droite)
    ===================================================================== */
 function rendreBulletins() {
-  const selC = document.getElementById('bComp'), selE = document.getElementById('bEleve');
-  if (!D.compositions.find(c => c.id === D.ui.bComp)) D.ui.bComp = (compCourante() || {}).id;
-  selC.innerHTML = D.compositions.map(c => `<option value="${c.id}" ${c.id === D.ui.bComp ? 'selected' : ''}>${esc(c.nom)}</option>`).join('');
+  const selE = document.getElementById('bEleve');
   if (D.ui.bEleve !== 'tous' && !D.eleves.find(e => e.id === D.ui.bEleve)) D.ui.bEleve = 'tous';
   selE.innerHTML = `<option value="tous">Tous les élèves (${D.eleves.length} bulletins)</option>` +
-    D.eleves.map((e, i) => `<option value="${e.id}" ${e.id === D.ui.bEleve ? 'selected' : ''}>${i + 1}. ${esc(e.prenom)} ${esc(e.nom)}</option>`).join('');
-  selC.onchange = () => { D.ui.bComp = selC.value; sauver(); rendreBulletins(); };
+    D.eleves.map((e, i) => `<option value="${e.id}" ${e.id === D.ui.bEleve ? 'selected' : ''}>${i + 1}. ${esc(nomEleve(e))}</option>`).join('');
   selE.onchange = () => { D.ui.bEleve = selE.value; sauver(); rendreBulletins(); };
 
-  const comp = D.compositions.find(c => c.id === D.ui.bComp);
-  const box = document.getElementById('bulletins');
-  if (!comp) { box.innerHTML = ''; return; }
-  const cl = classement(comp.id);
-  const classes = D.compositions.map(c => ({ c, cl: classement(c.id) }));
-  const moyClasse = cl.moyennes.length ? cl.moyennes.reduce((a, b) => a + b, 0) / cl.moyennes.length : null;
+  const ctx = { cls: D.compositions.map(c => classement(c.id)), ca: classementAnnuel() };
   const liste = D.ui.bEleve === 'tous' ? D.eleves : D.eleves.filter(e => e.id === D.ui.bEleve);
-  box.innerHTML = liste.map(e => bulletinHTML(e, comp, cl, classes, moyClasse)).join('') ||
+  document.getElementById('livrets').innerHTML = liste.map(e => livretHTML(e, ctx)).join('') ||
     '<p class="hint">Aucun élève.</p>';
 }
 
-function bulletinHTML(e, comp, cl, classes, moyClasse) {
-  const n = notesDe(comp.id, e.id);
-  const r = resultat(comp.id, e.id);
-  const com = ((D.commentaires[comp.id] || {})[e.id]) || '';
-  const lignes = D.matieres.map(m =>
-    `<tr><td>${esc(m.nom)}</td><td class="n">${fmt(n[m.id])}</td><td class="n">${D.noteMax}</td></tr>`).join('');
-  // Récapitulatif des compositions et moyenne annuelle
-  const moys = classes.map(({ c, cl }) => ({ c, m: resultat(c.id, e.id).moyenne, r: cl.rangs[e.id] }));
-  const dispo = moys.filter(x => x.m !== null);
-  const moyAn = dispo.length ? dispo.reduce((a, x) => a + x.m, 0) / dispo.length : null;
-  const plusForte = cl.moyennes.length ? cl.moyennes[0] : null;
-  const plusFaible = cl.moyennes.length ? cl.moyennes[cl.moyennes.length - 1] : null;
+const diag = (a, b) => `<td class="diag"><span class="a">${a}</span><span class="b">${b}</span></td>`;
 
-  return `<article class="bulletin">
-    <div class="b-head">
-      <div class="school">${blocEcole()}</div>
-      <div class="right">Année scolaire<br><b>${esc(D.annee)}</b></div>
+function livretHTML(e, { cls, ca }) {
+  const comps = D.compositions;
+  const res = comps.map(c => resultat(c.id, e.id));
+  const logo = esc(D.logo || LOGO_DEFAUT);
+
+  // --- Page gauche : notes par période
+  const lignes = D.matieres.map(m =>
+    `<tr><th>${esc(m.nom)}</th>${comps.map(c => `<td>${fmt(notesDe(c.id, e.id)[m.id])}</td>`).join('')}</tr>`).join('');
+  const lTotal = res.map(r => r.nb ? diag(fmt(r.total), r.max) : diag('', '')).join('');
+  const lMoy = res.map(r => r.moyenne !== null ? diag(fmt(r.moyenne), 10) : diag('', '')).join('');
+  const lRang = comps.map((c, i) => cls[i].rangs[e.id] ? diag(rangTxt(cls[i].rangs[e.id]), cls[i].effectif) : diag('', '')).join('');
+
+  // --- Page droite : graphique des moyennes (une barre par période, graduée de 1 à 10)
+  let graph = '';
+  for (let k = 10; k >= 1; k--) {
+    graph += `<tr><th>${k}</th>` + res.map(r => {
+      const m = r.moyenne;
+      if (m === null) return '<td></td>';
+      const f = Math.max(0, Math.min(1, m - (k - 1)));
+      const style = f > 0 ? ` style="background:linear-gradient(to top,#9fb8ae ${f * 100}%,transparent ${f * 100}%)"` : '';
+      const lab = (m > k - 1 && m <= k) ? `<span class="v" style="top:${(1 - f) * 100}%${f > 0.6 ? ';transform:translate(-50%,2px)' : ''}">${fmt(m)}</span>` : '';
+      return `<td${style}>${lab}</td>`;
+    }).join('') + '</tr>';
+  }
+
+  const ma = moyenneAnnuelle(e.id);
+  const info = D.infos[e.id] || {};
+  const vie = (c, k) => ((D.vie[c.id] || {})[e.id] || {})[k] ?? '';
+
+  return `<article class="livret">
+    <div class="watermark"><img src="${logo}" alt=""><div>${esc(D.ecole)}</div></div>
+    <div class="pg">
+      <div class="pn">Prénoms et Noms : <b>${esc(nomEleve(e))}</b></div>
+      <table class="bt">
+        <thead><tr><th>Matières</th>${comps.map((c, i) => `<th>${nomPeriode(i)}</th>`).join('')}</tr></thead>
+        <tbody>${lignes}
+          <tr class="sum first-sum"><th>Total …/…</th>${lTotal}</tr>
+          <tr class="sum"><th>Moyenne …/…</th>${lMoy}</tr>
+          <tr class="sum"><th>Rang …/…</th>${lRang}</tr>
+        </tbody>
+      </table>
     </div>
-    <div class="b-title"><h1>BULLETIN DE NOTES</h1><div>${esc(comp.nom)}${comp.periode ? ' — Période : ' + esc(comp.periode) : ''}${comp.mois ? ' — Mois de ' + esc(comp.mois) : ''}</div></div>
-    <div class="b-ident">
-      <div>Nom : <b>${esc(e.nom)}</b></div>
-      <div>Classe : <b>${esc(D.classe)}</b></div>
-      <div>Prénom(s) : <b>${esc(e.prenom)}</b></div>
-      <div>Effectif : <b>${D.eleves.length}</b></div>
-    </div>
-    <table class="b-notes">
-      <thead><tr><th style="text-align:left">Matières</th><th>Note</th><th>Sur</th></tr></thead>
-      <tbody>${lignes}
-        <tr class="tot"><td>TOTAL</td><td class="n">${r.nb ? fmt(r.total) : ''}</td><td class="n">${r.max}</td></tr>
-      </tbody>
-    </table>
-    <div class="b-summary">
-      <div>Moyenne<b>${r.moyenne === null ? '—' : fmt(r.moyenne) + ' / 10'}</b></div>
-      <div>Rang<b>${rangTxt(cl.rangs[e.id]) || '—'} ${cl.rangs[e.id] ? '/ ' + cl.effectifClasse : ''}</b></div>
-      <div>Moyenne de la classe<b>${moyClasse === null ? '—' : fmt(moyClasse)}</b></div>
-    </div>
-    <div class="hint" style="color:#333;margin-top:4px;font-size:12px">Plus forte moyenne : ${fmt(plusForte) || '—'} &nbsp;·&nbsp; Plus faible moyenne : ${fmt(plusFaible) || '—'}</div>
-    <table class="b-recap">
-      <thead><tr><th></th>${moys.map(x => `<th>${esc(x.c.nom)}</th>`).join('')}<th>Moyenne annuelle</th></tr></thead>
-      <tbody>
-        <tr><th>Moyenne</th>${moys.map(x => `<td>${fmt(x.m)}</td>`).join('')}<td><b>${fmt(moyAn)}</b></td></tr>
-        <tr><th>Rang</th>${moys.map(x => `<td>${rangTxt(x.r)}</td>`).join('')}<td></td></tr>
-      </tbody>
-    </table>
-    <div class="b-appr"><b>Appréciation du maître :</b> ${esc(appreciation(r.moyenne))}
-      <div class="no-print" style="margin-top:6px"><textarea data-com="${e.id}" rows="2" style="width:100%" placeholder="Ajouter une observation personnelle (facultatif)…">${esc(com)}</textarea></div>
-      ${com ? `<div class="print-only-com">${esc(com)}</div>` : ''}
-    </div>
-    <div class="b-sign">
-      <div>Le maître<br><br>${esc(D.enseignant)}</div>
-      <div>Le directeur<br><br>${esc(D.directeur)}</div>
-      <div>Les parents</div>
+    <div class="pg">
+      <div class="droite">
+        <div class="g-wrap">
+          <div class="g-title">Moyennes Générales des Compositions</div>
+          <table class="graph">
+            <thead><tr><th>Moyennes</th>${comps.map((c, i) => `<th>${nomPeriode(i).replace(' ', '<br>')}</th>`).join('')}</tr></thead>
+            <tbody>${graph}</tbody>
+          </table>
+        </div>
+        <div class="annuel">
+          <div class="t">Moyenne Générale de l'Année</div>
+          <div class="l">${ma === null ? '' : fmt(ma) + ' / 10'}</div>
+          <div class="inl"><span class="t">Rang :</span><div class="l">${ca.rangs[e.id] ? rangTxt(ca.rangs[e.id]) + ' / ' + ca.effectif : ''}</div></div>
+          <div class="inl"><span class="t">Classes redoublées :</span><div class="l">${esc(info.redoublees)}</div></div>
+          <div class="t">Décisions du Conseil des maîtres :</div>
+          <div class="l">${esc(info.decision)}</div>
+        </div>
+        <div class="cond">
+          <table class="cond-t">
+            <thead><tr><th></th>${comps.map((c, i) => `<th>${nomPeriode(i).replace(' ', '<br>')}</th>`).join('')}</tr></thead>
+            <tbody>
+              <tr><th>Conduite</th>${comps.map(c => `<td>${esc(vie(c, 'conduite'))}</td>`).join('')}</tr>
+              <tr><th>Retards</th>${comps.map(c => `<td>${esc(vie(c, 'retards'))}</td>`).join('')}</tr>
+              <tr><th>Absences</th>${comps.map(c => `<td>${esc(vie(c, 'absences'))}</td>`).join('')}</tr>
+            </tbody>
+          </table>
+        </div>
+        <table class="sign">
+          <thead><tr><th>Périodes</th><th>Maître</th><th>Directeur</th><th>Parents</th></tr></thead>
+          <tbody>${comps.map((c, i) => `<tr><th>${supOrdinal(i)} Période</th><td></td><td></td><td></td></tr>`).join('')}</tbody>
+        </table>
+      </div>
     </div>
   </article>`;
 }
 
-document.getElementById('bulletins').addEventListener('input', e => {
-  const t = e.target; if (!t.dataset.com) return;
-  const cid = D.ui.bComp;
-  D.commentaires[cid] = D.commentaires[cid] || {};
-  D.commentaires[cid][t.dataset.com] = t.value;
+/* =====================================================================
+   Conduite & décisions
+   ===================================================================== */
+function rendreVie() {
+  if (D.ui.vieComp !== 'annee' && !D.compositions.find(c => c.id === D.ui.vieComp)) D.ui.vieComp = D.compositions[0] ? D.compositions[0].id : 'annee';
+  const annee = D.ui.vieComp === 'annee';
+  const tabs = document.getElementById('vieTabs');
+  tabs.innerHTML = D.compositions.map((c, i) => `<button data-id="${c.id}" class="${c.id === D.ui.vieComp ? 'active' : ''}">${nomPeriode(i)}</button>`).join('') +
+    `<button data-id="annee" class="${annee ? 'active' : ''}">Fin d'année : redoublements et décisions</button>`;
+  tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; D.ui.vieComp = b.dataset.id; sauver(); rendreVie(); };
+
+  const tools = document.getElementById('vieTools');
+  const t = document.getElementById('tblVie');
+  if (annee) {
+    tools.innerHTML = `<button class="btn ghost small" onclick="decisionsAuto()">Remplir les décisions vides automatiquement</button>
+      <span class="hint">Moyenne annuelle ≥ ${fmt(D.seuil)} : « Admis(e) en classe supérieure », sinon « Redouble ». Chaque décision reste modifiable.</span>`;
+    const ca = classementAnnuel();
+    t.innerHTML = `<thead><tr><th>N°</th><th>Élève</th><th>Moy. annuelle</th><th>Rang</th><th>Classes redoublées</th><th>Décision du Conseil des maîtres</th></tr></thead><tbody>` +
+      D.eleves.map((e, i) => { const inf = D.infos[e.id] || {}; return `<tr data-e="${e.id}"><td>${i + 1}</td><td>${esc(nomEleve(e))}</td>
+        <td>${fmt(moyenneAnnuelle(e.id))}</td><td>${rangTxt(ca.rangs[e.id])}</td>
+        <td><input data-f="redoublees" value="${esc(inf.redoublees)}" placeholder="ex. 1ère année"></td>
+        <td><input data-f="decision" list="dlDecision" value="${esc(inf.decision)}"></td></tr>`; }).join('') + '</tbody>';
+  } else {
+    tools.innerHTML = `<span class="hint">Conduite : choisissez dans la liste ou écrivez librement. Retards et absences : nombre (ou laisser vide).</span>`;
+    const cid = D.ui.vieComp;
+    t.innerHTML = `<thead><tr><th>N°</th><th>Élève</th><th>Conduite</th><th>Retards</th><th>Absences</th></tr></thead><tbody>` +
+      D.eleves.map((e, i) => { const v = (D.vie[cid] || {})[e.id] || {}; return `<tr data-e="${e.id}"><td>${i + 1}</td><td>${esc(nomEleve(e))}</td>
+        <td><input data-f="conduite" list="dlConduite" value="${esc(v.conduite)}"></td>
+        <td><input class="short" data-f="retards" inputmode="numeric" value="${esc(v.retards)}"></td>
+        <td><input class="short" data-f="absences" inputmode="numeric" value="${esc(v.absences)}"></td></tr>`; }).join('') + '</tbody>';
+  }
+}
+document.getElementById('tblVie').addEventListener('input', e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const eid = e.target.closest('tr').dataset.e;
+  if (D.ui.vieComp === 'annee') {
+    D.infos[eid] = D.infos[eid] || {}; D.infos[eid][f] = e.target.value;
+  } else {
+    const cid = D.ui.vieComp;
+    D.vie[cid] = D.vie[cid] || {}; D.vie[cid][eid] = D.vie[cid][eid] || {}; D.vie[cid][eid][f] = e.target.value;
+  }
   sauver();
 });
-document.getElementById('bulletins').addEventListener('change', e => { if (e.target.dataset.com) rendreBulletins(); });
+function decisionsAuto() {
+  let n = 0;
+  D.eleves.forEach(e => {
+    const m = moyenneAnnuelle(e.id); if (m === null) return;
+    D.infos[e.id] = D.infos[e.id] || {};
+    if (!D.infos[e.id].decision) { D.infos[e.id].decision = m >= D.seuil ? 'Admis(e) en classe supérieure' : 'Redouble'; n++; }
+  });
+  sauver(); rendreVie();
+  alert(n + ' décision(s) remplie(s).');
+}
+
+/* =====================================================================
+   Statistiques : taux de réussite / d'échec
+   ===================================================================== */
+function rendreStats() {
+  document.getElementById('statsTitle').textContent = `${D.ecole} — ${D.classe} — ${D.annee}`;
+  document.getElementById('statsHint').textContent = `Un élève réussit si sa moyenne est supérieure ou égale à ${fmt(D.seuil)}/10 (modifiable dans Paramètres).`;
+  const pct = (a, b) => b ? fmt(a / b * 100) + ' %' : '—';
+  const nomDe = id => { const e = D.eleves.find(x => x.id === id); return e ? nomEleve(e) : ''; };
+  const cols = D.compositions.map(c => ({ titre: c.nom, cl: classement(c.id) }));
+  cols.push({ titre: 'Année (moyenne annuelle)', cl: classementAnnuel() });
+  const st = cols.map(col => {
+    const ms = col.cl.classes, nb = ms.length;
+    const reussis = ms.filter(x => x.m >= D.seuil).length;
+    return {
+      nb, reussis, echecs: nb - reussis,
+      moyClasse: nb ? ms.reduce((a, x) => a + x.m, 0) / nb : null,
+      fort: nb ? ms[0] : null, faible: nb ? ms[nb - 1] : null,
+    };
+  });
+  const row = (lab, f) => `<tr><th>${lab}</th>${st.map(f).join('')}</tr>`;
+  document.getElementById('tblStats').innerHTML =
+    `<thead><tr><th></th>${cols.map(c => `<th>${esc(c.titre)}</th>`).join('')}</tr></thead><tbody>` +
+    row('Effectif de la classe', () => `<td>${D.eleves.length}</td>`) +
+    row('Élèves classés (ayant composé)', s => `<td>${s.nb || '—'}</td>`) +
+    row(`Moyenne ≥ ${fmt(D.seuil)} (réussite)`, s => `<td>${s.nb ? s.reussis : '—'}</td>`) +
+    row(`Moyenne &lt; ${fmt(D.seuil)} (échec)`, s => `<td>${s.nb ? s.echecs : '—'}</td>`) +
+    row('<b>Taux de réussite</b>', s => `<td class="pct-ok">${pct(s.reussis, s.nb)}${s.nb ? `<div class="bar"><span style="width:${s.reussis / s.nb * 100}%"></span></div>` : ''}</td>`) +
+    row('<b>Taux d\'échec</b>', s => `<td class="pct-ko">${pct(s.echecs, s.nb)}</td>`) +
+    row('Moyenne de la classe', s => `<td>${fmt(s.moyClasse) || '—'}</td>`) +
+    row('Plus forte moyenne', s => `<td>${s.fort ? fmt(s.fort.m) + '<br><span class="hint">' + esc(nomDe(s.fort.id)) + '</span>' : '—'}</td>`) +
+    row('Plus faible moyenne', s => `<td>${s.faible ? fmt(s.faible.m) + '<br><span class="hint">' + esc(nomDe(s.faible.id)) + '</span>' : '—'}</td>`) +
+    '</tbody>';
+}
 
 /* =====================================================================
    Élèves
@@ -750,10 +954,11 @@ tblE.addEventListener('click', e => {
   const id = e.target.closest('tr').dataset.e;
   const i = D.eleves.findIndex(x => x.id === id);
   if (a === 'del') {
-    const el = D.eleves[i];
-    if (!confirm(`Supprimer ${el.prenom} ${el.nom} et toutes ses notes ?`)) return;
+    if (!confirm(`Supprimer ${nomEleve(D.eleves[i])} et toutes ses notes ?`)) return;
     D.eleves.splice(i, 1);
     Object.values(D.notes).forEach(n => delete n[id]);
+    Object.values(D.vie).forEach(n => delete n[id]);
+    delete D.infos[id];
   }
   if (a === 'up' && i > 0) [D.eleves[i - 1], D.eleves[i]] = [D.eleves[i], D.eleves[i - 1]];
   if (a === 'down' && i < D.eleves.length - 1) [D.eleves[i + 1], D.eleves[i]] = [D.eleves[i], D.eleves[i + 1]];
@@ -780,29 +985,28 @@ function rendreParametres() {
     inp.value = D[inp.dataset.key] ?? '';
     inp.oninput = () => {
       const k = inp.dataset.key;
-      if (k === 'noteMax') { const v = Number(inp.value); if (v > 0) D.noteMax = v; else return; }
-      else D[k] = inp.value;
+      if (k === 'noteMax' || k === 'seuil') {
+        const v = Number(inp.value);
+        if (inp.value === '' || isNaN(v) || v < 0 || (k === 'noteMax' && v === 0)) return;
+        D[k] = v;
+      } else D[k] = inp.value;
       sauver();
     };
   });
   document.getElementById('logoPreview').src = D.logo || LOGO_DEFAUT;
 
   document.getElementById('nbComps').textContent = `(${D.compositions.length})`;
-  document.getElementById('tblComps').innerHTML = `<thead><tr><th>N°</th><th>Nom de la composition</th><th></th></tr></thead><tbody>` +
-    D.compositions.map((c, i) => `<tr data-c="${c.id}"><td>${i + 1}</td><td><input value="${esc(c.nom)}"></td>
+  document.getElementById('tblComps').innerHTML = `<thead><tr><th>N°</th><th>Nom de la composition</th><th>Colonne du bulletin</th><th></th></tr></thead><tbody>` +
+    D.compositions.map((c, i) => `<tr data-c="${c.id}"><td>${i + 1}</td><td><input value="${esc(c.nom)}"></td><td>${nomPeriode(i)}</td>
       <td class="actions"><button class="btn danger small" data-a="del">Supprimer</button></td></tr>`).join('') + '</tbody>';
 
   document.getElementById('nbMat').textContent = `(${D.matieres.length})`;
-  document.getElementById('tblMatieres').innerHTML = `<thead><tr><th>N°</th><th>Abrégé</th><th>Nom complet</th><th></th></tr></thead><tbody>` +
+  document.getElementById('tblMatieres').innerHTML = `<thead><tr><th>N°</th><th>Abrégé</th><th>Nom sur le bulletin</th><th></th></tr></thead><tbody>` +
     D.matieres.map((m, i) => `<tr data-m="${m.id}"><td>${i + 1}</td>
       <td><input data-f="abr" value="${esc(m.abr)}"></td><td><input data-f="nom" value="${esc(m.nom)}"></td>
       <td class="actions"><button class="btn ghost small" data-a="up">▲</button>
       <button class="btn ghost small" data-a="down">▼</button>
       <button class="btn danger small" data-a="del">Supprimer</button></td></tr>`).join('') + '</tbody>';
-
-  document.getElementById('tblAppr').innerHTML = `<thead><tr><th>Moyenne à partir de</th><th>Appréciation</th></tr></thead><tbody>` +
-    D.appreciations.map((a, i) => `<tr data-i="${i}"><td style="width:160px"><input data-f="min" type="number" step="0.5" value="${a.min}"></td>
-      <td><input data-f="texte" value="${esc(a.texte)}"></td></tr>`).join('') + '</tbody>';
 }
 
 document.getElementById('tblComps').addEventListener('input', e => {
@@ -816,7 +1020,7 @@ document.getElementById('tblComps').addEventListener('click', e => {
   const nbNotes = Object.values(D.notes[id] || {}).reduce((s, n) => s + Object.keys(n).length, 0);
   if (!confirm(`Supprimer « ${c.nom} »${nbNotes ? ` et ses ${nbNotes} notes` : ''} ?`)) return;
   D.compositions = D.compositions.filter(x => x.id !== id);
-  delete D.notes[id]; delete D.commentaires[id];
+  delete D.notes[id]; delete D.vie[id];
   sauver(); rendreParametres();
 });
 function ajouterComposition() {
@@ -851,12 +1055,6 @@ function ajouterMatiere() {
   a.value = ''; n.value = '';
   sauver(); rendreParametres();
 }
-
-document.getElementById('tblAppr').addEventListener('input', e => {
-  const a = D.appreciations[+e.target.closest('tr').dataset.i];
-  const f = e.target.dataset.f;
-  a[f] = f === 'min' ? Number(e.target.value) : e.target.value; sauver();
-});
 
 document.getElementById('logoFile').addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return;
@@ -901,8 +1099,8 @@ document.getElementById('importFile').addEventListener('change', e => {
   const rd = new FileReader();
   rd.onload = () => {
     try {
-      const d = JSON.parse(rd.result);
-      if (!d || d.version !== 1 || !Array.isArray(d.eleves) || !Array.isArray(d.matieres)) throw new Error('format');
+      const d = migrer(JSON.parse(rd.result));
+      if (!d || d.version !== VERSION || !Array.isArray(d.eleves) || !Array.isArray(d.matieres)) throw new Error('format');
       if (!confirm(`Remplacer les données actuelles par cette copie ?\n${d.classe} — ${d.annee} — ${d.eleves.length} élèves`)) return;
       D = d; sauver(); afficherVue('accueil');
       alert('Copie de secours restaurée.');
@@ -916,10 +1114,10 @@ function nouvelleAnnee() {
   const an = document.getElementById('nouvAnnee').value.trim();
   const cl = document.getElementById('nouvClasse').value.trim();
   if (!an) { alert('Indiquez la nouvelle année scolaire.'); document.getElementById('nouvAnnee').focus(); return; }
-  if (!confirm(`Commencer l'année ${an} ?\n\nLes élèves et toutes les notes de ${D.annee} seront effacés de l'application (une copie de secours va être téléchargée d'abord). Les matières et compositions sont conservées.`)) return;
+  if (!confirm(`Commencer l'année ${an} ?\n\nLes élèves, les notes, la conduite et les décisions de ${D.annee} seront effacés de l'application (une copie de secours va être téléchargée d'abord). Les matières et compositions sont conservées.`)) return;
   exporter();
   D.annee = an; if (cl) D.classe = cl;
-  D.eleves = []; D.commentaires = {};
+  D.eleves = []; D.vie = {}; D.infos = {};
   D.notes = {}; D.compositions.forEach(c => { D.notes[c.id] = {}; c.periode = ''; c.mois = ''; });
   D.dernierExport = null;
   sauver(); afficherVue('eleves');
